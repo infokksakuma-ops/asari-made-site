@@ -283,10 +283,10 @@ footer .copy{color:#7a5c48}
 .ft-powered{text-align:center;color:#a9bfc9;font-family:'Cormorant Garamond',serif;font-size:17px;margin-top:12px}
 
 /* Asari feedback 2026-11-29: hero white text on photo, bolder EN heads, news serif */
-.hero5-bg{opacity:1}
-.hero5::after{background:linear-gradient(rgba(84,58,32,.30),rgba(84,58,32,.12) 45%,rgba(84,58,32,.32))}
-.hero5-logo{color:#fff}
-.hero5-copy{color:#fff}
+.hero5-bg{opacity:1;filter:brightness(1.07) saturate(1.03)}
+.hero5::after{background:radial-gradient(ellipse 65% 42% at 15% 5%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),radial-gradient(ellipse 55% 38% at 88% 18%, rgba(255,255,255,.42), rgba(255,255,255,0) 60%),radial-gradient(ellipse 50% 32% at 72% 88%, rgba(255,255,255,.30), rgba(255,255,255,0) 60%),linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,0) 42%, rgba(122,82,40,.10))}
+.hero5-logo{color:#fff;filter:drop-shadow(0 1px 10px rgba(122,82,40,.30))}
+.hero5-copy{color:#fff;text-shadow:0 1px 10px rgba(122,82,40,.35),0 0 2px rgba(122,82,40,.20)}
 .sec-head .en{font-weight:500}
 .news-item time{font-family:'Noto Serif JP',serif}
 .news-item .tag{font-family:'Noto Serif JP',serif}
@@ -322,7 +322,7 @@ footer .copy{color:#7a5c48}
     <a class="d-sub" href="welcome.html">WELCOME SPACE｜ウェルカムスペース レンタル</a>
     <div class="d-group">GUIDE</div>
     <a class="d-sub" href="index.html#guide">GUIDE｜ご利用ガイド</a>
-    <a class="d-sub" href="index.html#faq">FAQ｜ご質問</a>
+    <a class="d-sub" href="index.html#faq">FAQ｜よくあるご質問</a>
     <a class="d-sub" href="blog.html">BLOG｜ブログ</a>
     <div class="d-group">SHOP</div>
     <a class="d-sub" href="https://lin.ee/J7tN4Voj" target="_blank" rel="noopener">LINE｜お問い合わせ</a>
@@ -395,7 +395,7 @@ footer .copy{color:#7a5c48}
 <section id="about-items">
   <div class="sec-head"><div class="en">About</div><div class="jp">Asari.madeのペーパーアイテムについて</div></div>
   <div style="max-width:760px;margin:0 auto;font-size:13.5px;color:var(--mid)">
-    <p>Asari.made（アサリメイド）は、結婚式のペーパーアイテム専門のハンドメイドブランドです。人気No.1は金箔 席札（二つ折り）。ましかく席札、パール席札、リボン席札、ドリンクメニュー、サンキュータグ、芳名帳など、シンプルだけど、沢山の好みに合わせやすいデザインを制作しています。</p>
+    <p>Asari.made（アサリメイド）は、結婚式のペーパーアイテム専門のハンドメイドブランドです。人気No.1は金箔 席札（二つ折り）。<br>ましかく席札、パール席札、リボン席札、ドリンクメニュー、サンキュータグ、芳名帳など、シンプルだけど、沢山の好みに合わせやすいデザインを制作しています。</p>
     <p style="margin-top:10px">ご注文はBASEにて受付中。お急ぎ仕上げの相談、オリジナルデザインの制作も、ウェルカムスペースのレンタルも行っています。</p>
   </div>
 </section>
@@ -412,7 +412,7 @@ footer .copy{color:#7a5c48}
 
 
 <section id="faq">
-  <div class="sec-head"><div class="en">FAQ</div><div class="jp">ご質問</div></div>
+  <div class="sec-head"><div class="en">FAQ</div><div class="jp">よくあるご質問</div></div>
   <div class="faq">
     <details><summary>注文はどこからできますか？</summary><p>BASEショップからご注文いただけます。</p></details>
     <details><summary>ゲストの名前はどうやって伝えますか？</summary><p>ご注文後に名簿（お名前リスト）をお送りいただき、その内容で印刷します。</p></details>
