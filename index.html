@@ -282,18 +282,20 @@ footer{background:#efdfc9;margin-top:70px}
 footer .copy{color:#7a5c48}
 .ft-powered{text-align:center;color:#a9bfc9;font-family:'Cormorant Garamond',serif;font-size:17px;margin-top:12px}
 
-/* Asari feedback 2026-11-29: hero white text, MAX komorebi light (photo stays still), fade-in entrance, bolder EN heads, news serif */
+/* Asari feedback 2026-11-29: hero white text, MAX komorebi: moving shadows + flickering warped light (photo stays still), fade-in entrance, bolder EN heads, news serif */
 .hero5-bg{opacity:1;filter:brightness(1.09) saturate(1.04);animation:heroBgIn 1s cubic-bezier(.22,.61,.36,1) .4s both}
-.hero5::after{inset:-4%;background:radial-gradient(ellipse 65% 42% at 18% 8%,rgba(255,255,255,.60),rgba(255,255,255,0) 70%),radial-gradient(ellipse 55% 38% at 85% 22%,rgba(255,236,190,.52),rgba(255,236,190,0) 70%),radial-gradient(ellipse 48% 34% at 62% 78%,rgba(255,255,255,.46),rgba(255,255,255,0) 70%),radial-gradient(ellipse 40% 30% at 28% 88%,rgba(255,226,170,.40),rgba(255,226,170,0) 70%),linear-gradient(180deg,rgba(255,246,230,.22),rgba(255,246,230,.06) 55%,rgba(255,246,230,0));animation:heroLightIn 1.2s ease .4s both,komorebi 8s ease-in-out 1.7s infinite alternate}
+.hero5::before{content:"";position:absolute;inset:-4%;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse 46% 34% at 30% 30%,rgba(101,60,18,.34),rgba(101,60,18,0) 70%),radial-gradient(ellipse 52% 38% at 74% 58%,rgba(80,46,10,.30),rgba(80,46,10,0) 70%),radial-gradient(ellipse 38% 30% at 55% 12%,rgba(101,60,18,.26),rgba(101,60,18,0) 70%),radial-gradient(ellipse 34% 26% at 8% 76%,rgba(80,46,10,.24),rgba(80,46,10,0) 70%);animation:heroLightIn 1.2s ease .5s both,shadowMove 11s ease-in-out 1.8s infinite}
+.hero5::after{inset:-4%;filter:url(#kwarp);background:radial-gradient(ellipse 65% 42% at 18% 8%,rgba(255,255,255,.60),rgba(255,255,255,0) 70%),radial-gradient(ellipse 55% 38% at 85% 22%,rgba(255,236,190,.52),rgba(255,236,190,0) 70%),radial-gradient(ellipse 48% 34% at 62% 78%,rgba(255,255,255,.46),rgba(255,255,255,0) 70%),radial-gradient(ellipse 40% 30% at 28% 88%,rgba(255,226,170,.40),rgba(255,226,170,0) 70%),linear-gradient(180deg,rgba(255,246,230,.22),rgba(255,246,230,.06) 55%,rgba(255,246,230,0));animation:heroLightIn 1.2s ease .4s both,komorebi 7s ease-in-out 1.7s infinite}
 .hero5-in::before{content:"";position:absolute;inset:-4%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 50% 36% at 78% 62%,rgba(255,255,255,.42),rgba(255,255,255,0) 70%),radial-gradient(ellipse 44% 32% at 12% 52%,rgba(255,232,180,.36),rgba(255,232,180,0) 70%),radial-gradient(ellipse 36% 26% at 45% 18%,rgba(255,255,255,.34),rgba(255,255,255,0) 70%);animation:heroLightIn 1.2s ease .55s both,komorebi2 13s ease-in-out 1.9s infinite alternate}
-.hero5-logo{position:relative;z-index:1;color:#fff;filter:drop-shadow(0 1px 10px rgba(122,82,40,.30));opacity:0;transform:translateY(14px);animation:heroFadeIn 1s cubic-bezier(.22,.61,.36,1) both}
-.hero5-copy{position:relative;z-index:1;color:#fff;text-shadow:0 1px 10px rgba(122,82,40,.35),0 0 2px rgba(122,82,40,.20);opacity:0;transform:translateY(14px);animation:heroFadeIn 1s cubic-bezier(.22,.61,.36,1) .15s both}
+.hero5-logo{position:relative;z-index:2;color:#fff;filter:drop-shadow(0 1px 10px rgba(122,82,40,.30));opacity:0;transform:translateY(14px);animation:heroFadeIn 1s cubic-bezier(.22,.61,.36,1) both}
+.hero5-copy{position:relative;z-index:2;color:#fff;text-shadow:0 1px 10px rgba(122,82,40,.35),0 0 2px rgba(122,82,40,.20);opacity:0;transform:translateY(14px);animation:heroFadeIn 1s cubic-bezier(.22,.61,.36,1) .15s both}
 @keyframes heroBgIn{from{opacity:0}to{opacity:1}}
 @keyframes heroLightIn{from{opacity:0}to{opacity:1}}
 @keyframes heroFadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes komorebi{from{transform:translate3d(-4%,-2%,0);opacity:.55}to{transform:translate3d(4%,2.5%,0);opacity:1}}
+@keyframes komorebi{0%{transform:translate3d(-3.5%,-1.5%,0);opacity:.66}17%{transform:translate3d(-1%,.5%,0);opacity:.95}34%{transform:translate3d(1.5%,-1%,0);opacity:.74}52%{transform:translate3d(3.5%,1.8%,0);opacity:1}69%{transform:translate3d(1%,.2%,0);opacity:.8}85%{transform:translate3d(-1.8%,-.8%,0);opacity:.93}100%{transform:translate3d(-3.5%,-1.5%,0);opacity:.66}}
 @keyframes komorebi2{from{transform:translate3d(3%,1.5%,0);opacity:.5}to{transform:translate3d(-3%,-2%,0);opacity:.95}}
-@media (prefers-reduced-motion:reduce){.hero5-bg,.hero5::after,.hero5-in::before,.hero5-logo,.hero5-copy{animation:none;opacity:1;transform:none}}
+@keyframes shadowMove{0%{transform:translate3d(3%,1%,0);opacity:.85}25%{transform:translate3d(.5%,2.2%,0);opacity:1}50%{transform:translate3d(-2.5%,.5%,0);opacity:.8}75%{transform:translate3d(-.5%,-1.5%,0);opacity:.95}100%{transform:translate3d(3%,1%,0);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.hero5-bg,.hero5::before,.hero5::after,.hero5-in::before,.hero5-logo,.hero5-copy{animation:none;opacity:1;transform:none}}
 .sec-head .en{font-weight:500}
 .news-item time{font-family:'Noto Serif JP',serif}
 .news-item .tag{font-family:'Noto Serif JP',serif}
@@ -301,7 +303,7 @@ footer .copy{color:#7a5c48}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Asari.made", "url": "https://asari-made-site.vercel.app/", "sameAs": ["https://www.instagram.com/asari.made/", "https://asarimade.base.shop", "https://minne.com/@asari18", "https://lin.ee/J7tN4Voj"]}</script>
 
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="kwarp" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.017" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="7s" values="0.012 0.017;0.017 0.011;0.012 0.017" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="30"/></filter></defs></svg>
 <header>
   <div class="hd-in">
     <button class="hd-burger" id="drawerBtn" aria-label="メニューを開く"><span></span><span></span></button>
